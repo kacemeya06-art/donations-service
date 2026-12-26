@@ -1,0 +1,36 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Donations Service", "version": "1.0.0" },
+  "components": {
+    "securitySchemes": { "user": { "type": "apiKey", "in": "header", "name": "x-user-id" } }
+  },
+  "paths": {
+    "/health": {
+      "get": { "summary": "Health check", "responses": { "200": { "description": "OK" } } }
+    },
+    "/donations": {
+      "post": {
+        "summary": "Create a donation",
+        "security": [{ "user": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "example": { "campaignId": "camp-1", "amount": 50 } } } },
+        "responses": { "201": { "description": "Created (pending)" }, "400": { "description": "Invalid data" }, "401": { "description": "Not logged in" } }
+      }
+    },
+    "/donations/me": {
+      "get": {
+        "summary": "My donation history",
+        "security": [{ "user": [] }],
+        "responses": { "200": { "description": "List of donations" }, "401": { "description": "Not logged in" } }
+      }
+    },
+    "/donations/{id}/recurring": {
+      "post": {
+        "summary": "Make a donation recurring",
+        "security": [{ "user": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }],
+        "requestBody": { "required": true, "content": { "application/json": { "example": { "frequency": "monthly" } } } },
+        "responses": { "201": { "description": "Plan created" }, "404": { "description": "Not found" }, "409": { "description": "Already recurring" } }
+      }
+    }
+  }
+}
